@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Realtime Chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <section id="joinView" class="card">
+      <h1>Realtime Chat</h1>
+      <p class="sub">Pick a username and a room. Anyone in the same room can chat with you live.</p>
+      <form id="joinForm">
+        <label for="username">Username</label>
+        <input id="username" maxlength="24" placeholder="e.g. arya" required autocomplete="off">
+        <label for="room">Room</label>
+        <input id="room" maxlength="32" placeholder="e.g. general" required autocomplete="off">
+        <button type="submit">Join room</button>
+        <p id="joinError" class="error" hidden></p>
+      </form>
+    </section>
+
+    <section id="chatView" class="card" hidden>
+      <header class="chat-head">
+        <div>
+          <h1 id="roomTitle">#general</h1>
+          <p id="userList" class="sub"></p>
+        </div>
+        <button id="leaveBtn" class="ghost" type="button">Leave</button>
+      </header>
+      <ul id="messages" class="messages"></ul>
+      <p id="typing" class="typing" aria-live="polite"></p>
+      <form id="messageForm" class="composer">
+        <input id="messageInput" maxlength="500" placeholder="Type a message…" autocomplete="off">
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
